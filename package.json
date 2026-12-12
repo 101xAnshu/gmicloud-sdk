@@ -1,0 +1,72 @@
+{
+  "name": "gmicloud-sdk",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript SDK for GMI Cloud: OpenAI-compatible LLM inference with streaming, plus the Request Queue media API for video, image, and audio generation.",
+  "license": "MIT",
+  "author": "Anshu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/101xAnshu/gmicloud-sdk.git"
+  },
+  "homepage": "https://github.com/101xAnshu/gmicloud-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/101xAnshu/gmicloud-sdk/issues"
+  },
+  "keywords": [
+    "gmi",
+    "gmicloud",
+    "gmi-cloud",
+    "llm",
+    "inference",
+    "openai-compatible",
+    "chat-completions",
+    "sse",
+    "streaming",
+    "video-generation",
+    "image-generation",
+    "text-to-speech",
+    "sdk",
+    "typescript",
+    "bun",
+    "deno",
+    "edge"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.build.json",
+    "test": "bun test",
+    "smoke": "bun run scripts/smoke.ts",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "tsup": "^9.0.0",
+    "typescript": "^6"
+  }
+}
